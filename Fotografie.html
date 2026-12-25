@@ -144,6 +144,12 @@ function enter3D(i){
 const city=$('city'),world=$('world'),stage=$('stage'),bay=$('bay'),film=$('film'),list=$('list'),motion=matchMedia('(prefers-reduced-motion: reduce)');
 let W,H,B,A,zoom=1,cx,cy,homeX,homeY,top0,rafid=0,current=-1,flying=false,sound=!motion.matches,change=0,sea=()=>{},last=0,timer=0;
 const moving=$('travel');
+const reteLeggera=navigator.connection?.saveData||/^(slow-2g|2g|3g)$/.test(navigator.connection?.effectiveType||'');
+let filmScelto;
+function sorgenteFilm(){
+  if(!filmScelto)filmScelto=films[reteLeggera||W*(window.devicePixelRatio||1)<960?1:0];
+  return filmScelto
+}
 let watchCut=0;
 function stopTravel(){
  cancelAnimationFrame(watchCut);moving.style.opacity="";moving.onseeked=moving.onerror=moving.onended=null;
@@ -153,7 +159,7 @@ function moveTo(i,tick){
  stopTravel();
  if(!i||motion.matches||navigator.connection?.saveData)return;
  const [start,end,pos]=links[i].film;
- if(!moving.src)moving.src=W<800?films[1]:films[0];moving.muted=true;
+ if(!moving.src)moving.src=sorgenteFilm();moving.muted=true;
  const valid=()=>tick===change&&current===i&&!flying&&!document.hidden;
  const render=()=>{
    if(!valid())return;
@@ -279,7 +285,7 @@ function toggle(){if(film.paused)film.play().catch(()=>$('retry').hidden=false);
 function fly(){
  stopTravel();flying=true;city.dataset.before=city.dataset.mode;$('movie').hidden=false;$('retry').hidden=true;
  [...city.children].forEach(el=>{if(el.id!=='movie'&&el.tagName!=='DIALOG')el.inert=true});
- if(!film.src)film.src=(W<800||navigator.connection?.saveData)?films[1]:films[0];film.currentTime=0;audioControl();film.play().catch(()=>{if(flying)$('retry').hidden=false});reveal()
+ if(!film.src)film.src=sorgenteFilm();film.currentTime=0;audioControl();film.play().catch(()=>{if(flying)$('retry').hidden=false});reveal()
 }
 function exitFilm(ended=false){
  flying=false;film.pause();if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});
@@ -319,7 +325,8 @@ document.documentElement.style.setProperty('--poster','url('+bay.src+')');film.p
 const linkIn=location.hash.match(/^#tappa-([0-4])$/);
 if(linkIn)detail(+linkIn[1],false);
 addEventListener('resize',fit);
-bay.decode().then(()=>{if(W<800){$('ocean').width=1024;$('ocean').height=576}sea=installSea($('ocean'),bay);requestAnimationFrame(animate)}).catch(()=>{bay.removeAttribute('crossorigin');bay.src=photos[0]});
+bay.decode().then(()=>{if(W<800&&(reteLeggera||motion.matches||W*(window.devicePixelRatio||1)<960||
+    (navigator.deviceMemory||8)<4||(navigator.hardwareConcurrency||8)<=4)){$('ocean').width=1024;$('ocean').height=576}sea=installSea($('ocean'),bay);requestAnimationFrame(animate)}).catch(()=>{bay.removeAttribute('crossorigin');bay.src=photos[0]});
 
 function installSea(canvas,img){
  const noop=()=>{};
