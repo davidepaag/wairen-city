@@ -1441,3 +1441,52 @@ button, summary, #racconto button {
 #keys button, #steering button, #pedals button, #attitude button, #throttle button, #stick {
   touch-action: none;
 }
+
+#ui header button#astro27{width:auto;max-width:none}
+body.orbit27 #pilot #cockpit>div{flex:1;min-width:0}
+#ui header #astro27{position:absolute;top:50%;left:0;transform:translateY(-50%);display:none;align-items:center;gap:8px;height:44px;min-height:44px;border-radius:24px;padding:0 15px 0 12px;color:white;border:1px solid #ffffff47;background:#080c14cf;font:600 14px/1 'Inter Tight',sans-serif;letter-spacing:-.01em;pointer-events:auto}
+body.home:not(.pilot,.flat,.aBordo,.photo,.flying) #ui header #astro27,body.orbit27.pilot:not(.photo) #ui header #astro27{display:flex}
+#ui header #astro27 svg,#directory #dest27 svg{width:23px;height:23px;flex:none;fill:none}
+#directory #dest27{display:flex;align-items:center;gap:12px;width:100%;padding:0 16px;min-height:48px;background:linear-gradient(102deg,#273246,#171c26);border-radius:14px;margin-top:10px;color:white;border:1px solid #ffffff17;font:650 17px/1 'Inter Tight',sans-serif}
+#directory #dest27:after{content:'↗';margin-left:auto}
+#directory:not([data-pane="start"]) #dest27,body.orbit27 :is(#pilot #nomi,#radar,#mete,#takeWheel,#ui #map){display:none!important}
+#rotte27{position:fixed;inset:0;box-sizing:border-box;margin:auto;width:min(446px,calc(100vw - 24px));max-height:calc(100dvh - 32px - env(safe-area-inset-top) - env(safe-area-inset-bottom));padding:20px;overflow:auto;overscroll-behavior:contain;border-radius:24px;border:1px solid #ffffff29;background:linear-gradient(145deg,#192334,#0b0e15 53%);color:#fff;font:500 15px/1.2 'Inter Tight',sans-serif;box-shadow:0 28px 84px #0008;pointer-events:auto;scrollbar-width:thin}
+#rotte27:not([open]){display:none!important}
+#rotte27::backdrop{background:#04070db8}
+#rotte27 .testa27{display:flex;justify-content:space-between;align-items:center;padding:2px 3px 15px}
+#rotte27 .testa27 span{font-size:10px;font-weight:750;letter-spacing:.16em;color:#c6d2e4}
+#rotte27 .testa27 span:before{content:'';display:inline-block;width:7px;height:7px;margin-right:7px;border-radius:100%;background:#ff243d}
+#rotte27 h2{font:700 36px/1 'Bricolage Grotesque',sans-serif;letter-spacing:-.05em;margin:4px 0 0;color:#fff}
+#rotte27 button{font:inherit;box-sizing:border-box;height:auto;color:inherit;touch-action:manipulation;cursor:pointer;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;border:none}
+#rotte27 #chiudi27{display:grid;place-items:center;border-radius:50%;font:300 28px/1 Arial;padding:0;width:44px;height:44px;background:#ffffff14}
+#rotte27 :is(#basi27,#voli27){background:#ffffff09;overflow:hidden;border-radius:16px}
+#rotte27 #voli27{margin-top:12px}
+#rotte27 :is(#basi27,#voli27) button{display:flex;justify-content:flex-start;align-items:center;gap:13px;min-height:60px;padding:12px 14px;width:100%;text-align:left;border-radius:0;background:none;border-bottom:1px solid #ffffff10}
+#rotte27 .id27{font-size:12px;letter-spacing:.02em;font-variant-numeric:tabular-nums;color:#c5d1e4}
+#rotte27 b{margin-left:auto;font-size:18px;font-weight:500}
+#rotte27 strong{display:block;font-size:17px;font-weight:680;letter-spacing:-.02em}
+#rotte27 small{display:block;letter-spacing:0;font:450 13px/1.28 'Inter Tight',sans-serif;color:#bec7d6;text-transform:none;margin:3px 0 0}
+#rotte27 #basi27 #vai27-lancio{background:#e3162b}
+#rotte27 #vai27-lancio :is(small,.id27){color:white}
+#rotte27 #baia27:not([hidden]){display:block;background:#ffffff13;width:100%;margin-top:12px;min-height:44px;border-radius:14px}
+#rotte27 :is(#basi27,#voli27) button:hover,#directory #dest27:hover{background:#ffffff18}
+#rotte27 button:focus-visible{outline:2px solid white;outline-offset:-3px}
+body.orbit27 #pilot #cockpit #sector{letter-spacing:-.015em}
+body.orbit27 #pilot #cockpit #land{white-space:nowrap;min-width:0}
+@media (max-width:520px){
+ #rotte27{padding:14px;border-radius:20px}
+ #rotte27 :is(#basi27,#voli27) button{padding:10px;gap:10px;min-height:55px}
+ #rotte27 small{font-size:12px}
+ body.orbit27 #pilot #cockpit{width:calc(100vw - 32px);padding-inline:6px;gap:6px;max-width:366px}
+ body.orbit27 #pilot #cockpit #land{padding-inline:12px;font-size:14px}
+ body.orbit27 #pilot #cockpit #sector{font-size:clamp(12px,3.65vw,15px)}
+}
+@media(max-height:520px) and (min-width:620px){
+ #rotte27[open]{width:min(710px,96vw);display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:12px}
+ #rotte27 .testa27{grid-column:1/-1;padding:0}
+ #rotte27 h2{font-size:24px}
+ #rotte27 #voli27{margin:0;grid-area:2/2/4/3}
+ #rotte27 :is(#basi27,#voli27) button{padding:8px;min-height:50px}
+ #rotte27 small{font-size:12px}
+ #rotte27 #baia27:not([hidden]){margin-top:0}
+}
