@@ -610,3 +610,8 @@ main #dotazione{margin-bottom:22px}
 .methodCTA15{display:inline-flex;align-items:center;gap:8px;min-height:44px;font:600 15px Pop;border-bottom:1px solid #fff6}
 .methodCTA15:hover{color:#ff6371}
 @media(max-width:800px){.methodCTA15{margin-top:-6px;font-size:14px}}
+.cover16{height:clamp(140px,27dvh,310px);overflow:hidden;background:#0d0d0f}
+.cover16 img{width:100%;height:100%;object-fit:cover;object-position:50% 35%}
+.work-social img,.work-sito img{object-position:50% 40%}
+.skill15 h2{max-width:18em}
+@media(max-width:700px){.hero .eyebrow{font-size:clamp(9px,2.48vw,11px);letter-spacing:.08em;gap:9px}.cover16{height:auto;aspect-ratio:1.92}.hero .note{text-wrap:balance;text-align:center}}
