@@ -4,7 +4,7 @@ const q=s=>document.querySelector(s),each=s=>Array.from(document.querySelectorAl
 const dialog=q('#contents'), search=q('#query')
 const reduced=matchMedia('(prefers-reduced-motion: reduce)')
 const refresh=[]
-for(const shelf of each('.shelf,.feature,#dotazione')){
+for(const shelf of each('.shelf,.feature,#dotazione,.works14')){
  const rail=shelf.querySelector('.rail,.posters,.pac-rail'),arrows=shelf.querySelector('.arr'),buttons=arrows.querySelectorAll('button')
  const update=()=>{
   arrows.hidden=rail.scrollWidth<=rail.clientWidth+3
@@ -184,4 +184,83 @@ document.addEventListener('click',e=>{
  onOpen(request)
  start()
 })
+})()
+
+;
+'use strict'
+;(()=>{
+ const city=document.querySelector('#city14')
+ const world=document.querySelector('#world14')
+ const status=document.querySelector('#cityStatus')
+ const full=city.querySelector('.solo14')
+ const supports=typeof city.showModal==='function'
+ let slow
+ function enter(){
+  if(!supports){ location.href=full.href;return }
+  if(!city.open||world.childElementCount)return
+  full.hidden=true
+  status.hidden=false
+  status.textContent='Caricamento della città…'
+  const frame=document.createElement('iframe')
+  frame.title='Wairen City · esplorazione libera e tour guidato'
+  frame.allow='fullscreen'
+  frame.referrerPolicy='no-referrer'
+  frame.src=full.href
+  frame.onload=()=>{
+    if(!frame.isConnected)return
+    try{
+     const doc=frame.contentDocument
+     if(!doc?.getElementById('tour'))throw Error('città')
+     clearTimeout(slow)
+     status.hidden=true
+     doc.addEventListener('keydown',e=>{if(e.key==='Escape'&&!e.defaultPrevented&&!doc.fullscreenElement)city.close()})
+    }catch{problem()}
+  }
+  function problem(){
+    if(!frame.isConnected)return
+    clearTimeout(slow)
+    full.hidden=false
+    status.textContent='La città tarda ad aprirsi.'
+  }
+  frame.onerror=problem
+  slow=setTimeout(problem,15000)
+  world.append(frame)
+ }
+ city.addEventListener('close',()=>{
+  clearTimeout(slow)
+  world.replaceChildren()
+  full.hidden=true
+  status.hidden=true
+ })
+ full.hidden=true
+ for(const launch of document.querySelectorAll('[data-panel]')){
+  const panel=document.getElementById(launch.dataset.panel)
+  if(panel===city){ launch.addEventListener('click',enter);continue }
+  const stage=panel?.querySelector('[data-film]')
+  if(!stage||!supports)continue
+  launch.addEventListener('click',()=>{
+   if(!panel.open)return
+   const clip=document.createElement('video')
+   clip.setAttribute('aria-label',stage.dataset.caption)
+   clip.playsInline=true
+   clip.controls=true
+   clip.muted=true
+   clip.poster='media/'+stage.dataset.poster
+   clip.src='media/'+stage.dataset.film+'.mp4'
+   const error=document.createElement('p')
+   error.hidden=true
+   error.textContent='Il video non è disponibile. Chiudi e riapri per riprovare.'
+   clip.onerror=()=>{if(clip.isConnected)error.hidden=false}
+   stage.replaceChildren(clip,error)
+   clip.play().catch(()=>{})
+  })
+  panel.addEventListener('close',()=>{
+   const clip=stage.querySelector('video')
+   stage.replaceChildren()
+   if(clip){clip.onerror=null;clip.pause();clip.removeAttribute('src');clip.load()}
+  })
+ }
+ document.addEventListener('click',e=>{
+  if(e.target.closest('a[href^="https://www.wairen.it/"]'))for(const v of document.querySelectorAll('video'))v.pause()
+ })
 })()
