@@ -451,6 +451,25 @@ main #dotazione{margin-bottom:22px}
  .more8 button{font-size:13px}
  .series8 small{font-size:9px}
 }
+.intro9{display:flex;gap:13px;align-items:center;margin-top:-36px;position:relative;z-index:1;margin-bottom:24px}
+.intro9 button{display:flex;align-items:center;gap:8px;font-size:15px;color:#fff}
+.intro9 button b{font:500 20px system-ui;color:#ff5464}
+.intro9>span{font-size:15px;color:#bcbcc5}
+.intro9+.projects{margin-top:0}
+#metodo9{width:min(740px,96vw)}
+.steps9{padding:16px var(--pad) 0}
+.steps9>p{margin-block:0 14px}
+.step9{display:grid;grid-template-columns:auto 1fr auto;gap:16px;border-top:1px solid #fff2;padding:16px 0;align-items:baseline}
+.step9 small{color:#ff6172}
+.step9 h3{font-size:18px}.step9 p,.hint9{font-size:16px;color:#c5c5cc;margin-top:5px}
+.step9:hover h3{color:#ff6172}
+@media(max-width:700px){
+ .intro9{margin-block:16px 22px;gap:5px;display:block}
+ .intro9 button{font-size:15px}
+ .intro9>span{font-size:14px}
+ .step9{gap:10px}.step9 h3{font-size:16px}.step9 p{font-size:15px}
+ .hero h1{font-size:clamp(26px,7.9vw,46px)}
+}
 
 #dotazione{margin-block:clamp(36px,5vw,84px)}
 #dotazione .arr button{padding-bottom:0}
