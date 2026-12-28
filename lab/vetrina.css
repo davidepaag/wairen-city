@@ -408,3 +408,27 @@ main #dotazione{margin-bottom:22px}
  .enrol .primary{width:100%}
 }
 @media(max-width:380px){.still12{padding:8px}.still12 h3{font-size:15px}.cases12{column-gap:10px}.case12 p{font-size:13.5px}.hero .note{max-width:34ch;margin-inline:auto;text-align:center;text-wrap:balance}}
+.bridge13{font-size:clamp(16px,1.27vw,21px);max-width:77ch;line-height:1.42;color:#d7d7dc;margin:0 0 21px;text-wrap:pretty}
+.scope12 .bar{margin-bottom:9px}
+#percorsi13{width:min(760px,96vw)}
+@media(max-width:700px){
+ .bridge13{font-size:15px;margin-bottom:16px}
+ .case12 p{font-size:clamp(14px,3.6vw,16px);line-height:1.33}
+ .still12 h3{font-size:clamp(15px,3.9vw,22px)}
+ .cases12{row-gap:17px}
+ .enrol li p{font-size:15px}
+ .method12 button{min-height:49px}
+ #progetti{margin-top:27px}
+}
+@media(min-width:901px){
+ .cases12{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .still12{aspect-ratio:1.75;padding:clamp(12px,1.25vw,21px)}
+ .still12 h3{font-size:clamp(17px,1.48vw,32px)}
+ .case12 p{font-size:clamp(15px,1.09vw,19px)}
+}
+@media(max-width:700px){
+ .cases12{row-gap:18px}
+ .still12{aspect-ratio:1.7}
+ .bridge13{font-size:15px;margin-bottom:13px}
+ .enrol{padding-block:28px}
+}
