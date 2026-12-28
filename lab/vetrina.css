@@ -187,3 +187,30 @@ dialog:not([open]){display:none}
 }
 @media(max-width:375px){.options>*{padding:8px 9px}.actions .arrow{display:none}.brand img{width:80px}.options .arrow{display:none}.hero .kicker{letter-spacing:.075em}}
 @media(max-width:350px){.options>*{padding:8px;font-size:11px}.options .short{padding:9px 10px}.note{font-size:12px}.options svg{display:none}.brands{gap:14px}}
+.bundle{font:600 clamp(14px,1.1vw,18px)/1.55 Pop,Arial;letter-spacing:-.025em;color:#dddde3;margin:-6px 0 16px;text-wrap:pretty}
+.bundle span{color:#ff465b}
+.kit{scroll-margin-top:30px;border-top:1px solid #ffffff22;padding:35px 0 0;margin:48px auto 28px}
+.kit small,.reader small{display:flex;gap:7px;align-items:center}
+.kit h2{margin:12px 0}.kit h2 span{color:#ff3046}
+.kit>p{max-width:65ch;color:#d0d1d8}
+.kit ol,.enrol ol{padding:0;list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 4%;margin:20px auto 32px}
+.kit li{padding:17px 0;display:flex;gap:14px;border-top:1px solid #ffffff21}
+.kit li .lock{margin:3px 0 0 auto;color:var(--muted)}
+.kit li span{font:600 12px/1.7 Pop;color:#ff6374}
+.kit li h3,.enrol h3{font-size:clamp(17px,1.35vw,22px);line-height:1.24}
+.kit li p,.enrol li p{font-size:clamp(15px,1.05vw,18px);line-height:1.45;color:#bdbec7;margin:6px 0 0}
+.reader,.coverBook{cursor:default}.reader p+p{margin-top:12px}
+.reader strong{color:#fff;font:600 .97em Pop,sans-serif}
+.coverBook img{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;pointer-events:none}
+.enrol ol{grid-template-columns:repeat(3,minmax(0,1fr));gap:15px;text-align:left;margin:28px auto}
+.enrol li{background:#17181c;border:1px solid #ffffff13;border-radius:12px;padding:22px 24px}
+.enrol h3{margin-top:8px}
+.enrol .after{margin:12px auto 0;font-size:14px;color:#b8b8c0}
+@media(max-width:800px){
+.kit ol,.enrol ol{grid-template-columns:1fr}.kit li{gap:9px;padding:14px 0}
+.kit{margin-top:32px;padding-top:26px}.kit h2{font-size:25px}.kit>p,.reader p{font-size:16px}
+.enrol ol{gap:8px;margin:20px auto}.enrol li{padding:16px;display:grid;grid-template-columns:auto 1fr;gap:5px 12px}
+.enrol li small{padding-top:3px}.enrol li p,.enrol li h3{grid-column:2;margin:0}
+.enrol .after{font-size:13px}
+}
+@media(max-width:650px){.bundle{font-size:clamp(12px,3.32vw,15px);margin:-3px 0 10px;letter-spacing:-.035em}.hero{padding-bottom:26px}.reader{margin-top:22px}.reader small,.kit small{font-size:10px;letter-spacing:.08em}}
