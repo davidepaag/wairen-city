@@ -119,11 +119,6 @@ function show(id){
    e.currentTarget.textContent='Invia la stessa richiesta'
    say(n===1?'Promemoria creato. Prova a inviare di nuovo.':'Richiesta già presente. Nessun doppione.')
   }
- }else if(id==='software'){
-  for(const c of list('input'))c.onchange=()=>{
-   const n=list('input:checked').reduce((a,b)=>a+Number(b.value),0)
-   say(q('[data-state]').textContent='Totale '+n+' €')
-  }
  }else if(id==='sito'){
   let chosen=0
   const services=['Foto del menu','Video del locale']
@@ -153,16 +148,6 @@ function show(id){
    say('')
    list('[data-service]')[chosen].focus({preventScroll:true})
   }
- }else if(id==='team'){
-  const tone=n=>{
-   list('[data-tone]').forEach((e,i)=>e.setAttribute('aria-pressed',String(n===i)))
-   q('[data-story]').textContent=n?'Studio A · 160 € + 50 € per la Storia. Studio B · 180 € con Storia inclusa.':'Studio A · 160 €. Studio B · 180 €. Entrambi consegnano la locandina pronta per la stampa.'
-   q('[data-title]').textContent=n?'Con la Storia conviene B. Spendi 180 € invece di 210 €.':'Per la sola locandina conviene A. Risparmi 20 €.'
-   q('[data-page]').textContent=n?'La versione verticale comprende una correzione?':'Entro quale data ricevo il file per la stampa?'
-   say(n?'Locandina e Storia':'Solo locandina')
-  }
-  for(const el of list('[data-tone]'))el.onclick=()=>tone(Number(el.dataset.tone))
-  tone(0)
  }else if(id==='social'){
   const variants=[
    ['Reel · apertura','«Il piatto più richiesto sta per sparire dal menu.»','Apri sul piatto finito. Mostra l’ultimo servizio e svela il piatto che lo sostituirà.'],
@@ -180,6 +165,11 @@ function show(id){
   list('[data-format]').forEach((el,i)=>el.onclick=()=>format(i))
   format(0)
  }
+ box.dataset.openDemo=id
+ if(id==='software')initQuote11(slot)
+ if(id==='builder')initBuilder11(slot)
+ if(id==='team')initTeam11(slot)
+ if(id==='cuffie')initFilm11(slot)
  box.showModal()
  box.scrollTop=0
  root.classList.add('modal')
@@ -191,6 +181,7 @@ for(const el of document.querySelectorAll('[data-demo]')){
  el.onclick=()=>show(el.dataset.demo)
 }
 document.querySelector('#progetti').hidden=false
+document.querySelector('.extra11').addEventListener('toggle',()=>window.dispatchEvent(new Event('resize')))
 window.dispatchEvent(new Event('resize'))
 })()
 
@@ -398,3 +389,197 @@ document.addEventListener('click',e=>{
  start()
 })
 })()
+
+;
+'use strict'
+// Esiti già ottenuti da tre agenti distinti, presentati sui due incarichi di esempio.
+function initTeam11(slot){
+ const tasks=[
+ ['Per la riapertura vorrei le foto del menu e due video verticali. Riesci per venerdì?',
+ 'Foto del menu e due video verticali. Consegna richiesta entro venerdì. Qual è la data esatta?',
+ '180 € + 2 × 120 € = 420 €. Budget non indicato.',
+ 'Ciao! Le foto del menu e i due video verticali costano 420 € in tutto. Venerdì riapri o vorresti fare le riprese quel giorno? Così verifico i tempi e ti confermo se riusciamo.',
+ 'Il cliente non ha spiegato cosa intende per venerdì. Prima di confermare verifica data delle riprese, data di consegna e disponibilità.'],
+ ['Mi servono tre video per Instagram e le foto della sala. Posso stare nei 400 euro?',
+ 'Tre video per Instagram e foto della sala. Budget massimo di 400 €. I video devono essere verticali?',
+ '3 × 120 € + 85 € = 445 €. Supera il budget di 45 €. Con due video e foto della sala, 325 €.',
+ 'Ciao! Tre video verticali per Instagram e le foto della sala costano 445 €. Per restare entro i 400 € possiamo fare due video e le foto a 325 €. Ti andrebbe bene?',
+ 'Verifica che il formato sia verticale. Il secondo prezzo è per due video. Prima di accettare il lavoro chiedi al cliente se rinuncia al terzo.']]
+ const btns=[...slot.querySelectorAll('[data-case]')]
+ function display(i){
+  const task=tasks[i]
+  btns.forEach((el,j)=>el.setAttribute('aria-pressed',String(i===j)))
+  slot.querySelector('[data-client]').textContent='«'+task[0]+'»'
+  slot.querySelectorAll('[data-result]').forEach((el,j)=>el.textContent=task[j+1])
+  slot.querySelector('[data-check]').textContent=task[4]
+ }
+ btns.forEach((el,i)=>el.onclick=()=>display(i))
+ display(0)
+}
+function initFilm11(slot){
+ const film=slot.querySelector('video'),msg=slot.querySelector('[data-cut-text]'),defaultMsg=msg.textContent
+ const cuts=[...slot.querySelectorAll('[data-cut]')]
+ const notes=['Le cuffie sono già in scena. La stanza è buia e il colore rosso attira lo sguardo.','La camera si allarga. In alto restano le cuffie, ben separate dal corpo e dal palazzo.','Il primo piano riempie lo schermo di rosso. Il gesto della mano riporta il prodotto sul volto.']
+ function mark(i){cuts.forEach((b,n)=>b.setAttribute('aria-pressed',String(n===i)));msg.textContent=i<0?defaultMsg:notes[i]}
+ cuts.forEach((b,i)=>b.onclick=()=>{
+    film.pause();film.currentTime=Number(b.dataset.cut);mark(i)
+ })
+ film.onplay=()=>mark(-1)
+ slot.querySelector('[data-replay]').onclick=()=>{film.currentTime=0;film.play().catch(()=>{})}
+}
+;(()=>{
+ const q=id=>document.getElementById(id)
+ const fields=['edits11','units11','mins11'].map(q)
+ const fmt=new Intl.NumberFormat('it-IT',{maximumFractionDigits:2})
+ function update(){
+  const valid=fields.every(el=>el.value.trim()!==''&&el.validity.valid)
+  const [n,c,m]=fields.map(el=>el.valueAsNumber)
+  q('bill11').textContent=valid?'Per queste modifiche usi '+fmt.format(n*c)+' crediti e aspetti '+fmt.format(n*m)+' minuti al mese.':'Controlla gli importi e il numero di modifiche.'
+ }
+ fields.forEach(el=>el.addEventListener('input',update));update()
+ q('toYear11').onclick=()=>{
+   const title=q('rsp-title')
+   title.tabIndex=-1;title.focus({preventScroll:true});title.scrollIntoView({block:'start',behavior:'instant'})
+ }
+})()
+
+;
+;function initQuote11(slot) {
+  const root=slot.querySelector('.quote11')
+  if(!root || root.dataset.ready) return
+  root.dataset.ready='1'
+  const el=key=>root.querySelector('[data-'+key+']')
+  const format=new Intl.NumberFormat('it-IT',{style:'currency',currency:'EUR',useGrouping:'always'})
+  const money=n=>format.format(n/100)
+  const items=Array.from(root.querySelectorAll('.quote11-row'),row=>({
+    row,name:row.querySelector('b').textContent,qty:0,price:row.querySelector('[data-price]'),
+    minus:row.querySelector('[data-minus]'),plus:row.querySelector('[data-plus]'),
+    line:row.querySelector('[data-line]'),number:row.querySelector('[data-qty]')
+  }))
+  function cents(raw) {
+    let value=raw.trim().replace(/^€\s*|\s*€$/g,'')
+    if(/^\d{1,2}[. \u00a0\u202f]\d{3}(?:,\d{1,2})?$/.test(value)) value=value.replace(/[.\s]/g,'')
+    if(!/^(?:\d+|\d*[,.]\d{1,2})$/.test(value)) return null
+    const [whole,fraction='']=value.split(/[,.]/)
+    const n=Number(whole)*100+Number(fraction.padEnd(2,'0'))
+    return n<=9999999 ? n : null
+  }
+  let summary='',version=0
+  function render() {
+    version++
+    el('manual').hidden=true
+    el('manual').value=''
+    el('note').textContent=''
+    let total=0,invalid=false
+    const lines=[]
+    for(const item of items) {
+      const n=cents(item.price.value),bad=n===null
+      item.price.setAttribute('aria-invalid',String(bad))
+      item.plus.disabled=item.qty>=99 || bad
+      item.minus.disabled=item.qty===0
+      item.number.textContent=String(item.qty)
+      item.row.classList.toggle('quote11-active',item.qty>0)
+      item.line.textContent=bad?'—':money(n*item.qty)
+      if(bad){invalid=true;continue}
+      if(item.qty){
+        total+=n*item.qty
+        lines.push(item.name+' · '+item.qty+' × '+money(n)+' = '+money(n*item.qty))
+      }
+    }
+    el('error').hidden=!invalid
+    el('total').textContent=invalid?'—':money(total)
+    el('copy').disabled=invalid || !lines.length
+    summary=el('copy').disabled?'':['Preventivo di esempio',...lines,'Totale '+money(total)+' · IVA esclusa'].join('\n')
+  }
+  for(const item of items){
+    item.plus.onclick=()=>{item.qty=Math.min(item.qty+1,99);render()}
+    item.minus.onclick=()=>{item.qty=Math.max(item.qty-1,0);render()}
+    item.price.oninput=render
+  }
+  el('reset').onclick=()=>{
+    items.forEach(item=>{item.qty=0;item.price.value=item.price.defaultValue})
+    render()
+  }
+  el('copy').onclick=async()=>{
+    if(!summary) return
+    const revision=version
+    try {
+      await navigator.clipboard.writeText(summary)
+      if(revision===version)el('note').textContent='Preventivo copiato.'
+    } catch {
+      if(revision!==version || !root.isConnected)return
+      el('note').textContent='Seleziona il testo e scegli Copia.'
+      const text=el('manual')
+      text.value=summary
+      text.hidden=false
+      text.focus()
+      text.select()
+    }
+  }
+  render()
+}
+
+;
+'use strict'
+;window.initBuilder11 = function initBuilder11(slot) {
+  const editor = slot.querySelector('[data-b-editor]')
+  if (!editor || editor.dataset.initialized) return
+  editor.dataset.initialized = 'true'
+  const pick = selector => editor.querySelector(selector)
+  const preview = pick('[data-b-preview]')
+  const themes = [...editor.querySelectorAll('[data-b-theme]')]
+  const hint = pick('.b11hint'), firstHint = hint.textContent
+  const inputs = [['name','brand'],['service','heading'],['info','copy']].map(([from,to]) => {
+    const field = pick('[data-b-' + from + ']')
+    return { field, output: pick('[data-b-' + to + ']'), defaultText: field.defaultValue }
+  })
+  function draw() {
+    for (const {field,output,defaultText} of inputs) output.textContent = field.value.trim() || defaultText
+    if (hint.textContent !== firstHint) hint.textContent = firstHint
+  }
+  editor.addEventListener('input', draw)
+  for (const button of themes) button.addEventListener('click', () => {
+    for (const other of themes) other.setAttribute('aria-pressed', String(button === other))
+    preview.dataset.style = button.dataset.bTheme
+    draw()
+  })
+  draw()
+  pick('[data-b-save]').addEventListener('click', () => {
+    draw()
+    const copy = preview.cloneNode(true)
+    for (const art of copy.querySelectorAll('[data-b-art]')) {
+      if (art.dataset.bArt !== copy.dataset.style) art.remove()
+    }
+    const heading = copy.querySelector('[data-b-heading]')
+    const title = document.createElement('h1')
+    title.dataset.bHeading = ''
+    title.textContent = heading.textContent
+    heading.replaceWith(title)
+    const doc = document.implementation.createHTMLDocument('')
+    doc.documentElement.lang = 'it'
+    doc.title = copy.querySelector('[data-b-brand]').textContent + ' · ' + title.textContent
+    function meta(attributes) {
+      const tag = doc.createElement('meta')
+      for (const [key,value] of Object.entries(attributes)) tag.setAttribute(key, value)
+      doc.head.prepend(tag)
+    }
+    meta({'http-equiv':'Content-Security-Policy', content:"default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'"})
+    meta({name:'viewport',content:'width=device-width, initial-scale=1'})
+    meta({charset:'utf-8'})
+    doc.head.append(pick('[data-b-sheet]').content.cloneNode(true))
+    doc.body.className = 'builder11 b11standalone'
+    const main = doc.createElement('main')
+    main.className = 'b11view'
+    main.append(copy)
+    doc.body.append(main)
+    const blob = new Blob(['<!doctype html>\n', doc.documentElement.outerHTML], { type: 'text/html;charset=utf-8' })
+    const link = document.createElement('a')
+    link.href = URL.createObjectURL(blob)
+    link.download = 'la-mia-pagina.html'
+    editor.append(link)
+    link.click()
+    link.remove()
+    setTimeout(() => URL.revokeObjectURL(link.href), 60000)
+    hint.textContent = 'Apri “la-mia-pagina.html” nei download del browser. Per cambiare il testo, modificalo qui e salva di nuovo.'
+  })
+}
