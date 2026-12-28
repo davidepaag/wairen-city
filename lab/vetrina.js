@@ -157,3 +157,81 @@ document.addEventListener('click',e=>{
   if(e.target.closest('a[href^="https://www.wairen.it/"]'))for(const v of document.querySelectorAll('video'))v.pause()
  })
 })()
+
+;
+'use strict'
+;(()=>{
+ const labels=["Se puoi immaginarlo, puoi farlo.","Se puoi immaginarlo, puoi farlo. Ti basta capire la logica e sapere come collegare gli strumenti.","Se puoi immaginarlo, puoi farlo. Ti basta capire la logica e sapere come collegare gli strumenti. Immagina il tuo video. Cosa vuoi che faccia chi lo guarda?","Parti dal risultato. Vuoi farti conoscere? Da una sola idea ricavi un Reel, un carosello e tre Storie.","Domanda per te. Dopo il Reel, dove porti chi ti guarda?","Domanda per te. Dopo il Reel, dove porti chi ti guarda? Sul tuo sito. Lì scopre cosa offri e ti scrive.","Domanda per te. Dopo il Reel, dove porti chi ti guarda? Sul tuo sito. Lì scopre cosa offri e ti scrive. Colleghi il modulo all’app. I contatti si salvano in automatico.","Una skill è il tuo metodo scritto per l’IA. Lo modifichi e lo riusi quando vuoi.","I tuoi assistenti IA seguono le tue regole. Uno scrive nel tuo stile, l’altro monta il video.","I tuoi assistenti IA seguono le tue regole. Uno scrive nel tuo stile, l’altro monta il video. E tu, cosa vorresti costruire per primo?"]
+ const by=id=>document.getElementById(id), player=by('stories17'), scene=by('scene17'), next=by('next17'), prev=by('back17')
+ const pause=by('pause17'), number=by('count17'), ticks=player.querySelector('.ticks17'), end=player.querySelector('.sEnd17')
+ const start=document.querySelector('[data-panel="stories17"]'), reduced=matchMedia('(prefers-reduced-motion: reduce)')
+ const src=i=>'storie/'+String(i+1).padStart(2,'0')+'.jpg'
+ if(typeof player.showModal!=='function'){start.hidden=true;return}
+ const bars=labels.map(()=>ticks.appendChild(document.createElement('span')).appendChild(document.createElement('i')))
+ const last=labels.length-1
+ let index=0, elapsed=0, timer=0, paused=false, ready=false, began=0, x=null, y=0, dragged=false, preload=null
+ const duration=()=>Math.max(5500,labels[index].split(/\s+/).length*365+1000)
+ function setBar(){bars[index].style.transform='scaleX('+Math.min(1,elapsed/duration())+')'}
+ function halt(){
+  if(timer){elapsed+=performance.now()-began;clearTimeout(timer);timer=0}
+  bars[index].style.transition='none';setBar()
+ }
+ function animate(){
+   if(paused||!ready||!player.open||document.hidden||index===last||timer)return
+   const ms=Math.max(50,duration()-elapsed), fill=bars[index]
+   fill.getBoundingClientRect()
+   fill.style.transition='transform '+ms+'ms linear';fill.style.transform='scaleX(1)'
+   began=performance.now()
+   timer=setTimeout(()=>{timer=0;if(player.open)go(index+1)},ms)
+ }
+ function controls(){
+   pause.hidden=index===last
+   pause.setAttribute('aria-label',paused?'Riprendi':'Pausa')
+   pause.innerHTML='<svg aria-hidden="true" viewBox="0 0 24 24">'+(paused?'<path d="M7 4 20 12 7 20Z" fill="currentColor"/>':'<path d="M8 5v14M16 5v14" stroke-width="4"/>')+'</svg>'
+ }
+ function go(i){
+   if(i<0||i>last)return
+   halt()
+   index=i;elapsed=0;ready=false
+   bars.forEach((b,k)=>{b.style.transition='none';b.style.transform='scaleX('+(k<i||i===last?1:0)+')'})
+   number.textContent=(i+1)+' / '+labels.length
+   prev.disabled=i===0;next.disabled=i===last;end.hidden=i!==last
+   controls()
+   by('sError17').hidden=true
+   scene.style.visibility='hidden'
+   scene.alt=labels[i]
+   scene.onload=()=>{
+     if(i!==index||!player.open)return
+     ready=true;scene.style.visibility='visible'
+     if(i<last){preload=new Image();preload.src=src(i+1)}
+     animate()
+   }
+   scene.onerror=()=>{by('sError17').hidden=false}
+   scene.src=src(i)
+ }
+ start.addEventListener('click',()=>{if(!player.open)return;paused=reduced.matches;dragged=false;go(0)})
+ pause.onclick=()=>{paused=!paused;controls();if(paused)halt();else animate()}
+ prev.onclick=e=>{if(!dragged||e.detail===0)go(index-1)}
+ next.onclick=e=>{if(!dragged||e.detail===0)go(index+1)}
+ player.addEventListener('pointerdown',e=>{
+   dragged=false
+   if(e.target.closest('.sBar17,.sEnd17'))return
+   x=e.clientX;y=e.clientY
+ })
+ player.addEventListener('pointerup',e=>{
+   if(x===null)return
+   const dx=e.clientX-x,dy=e.clientY-y
+   x=null
+   if(Math.abs(dx)>42&&Math.abs(dx)>Math.abs(dy)){
+     dragged=true;go(index+(dx<0?1:-1))
+   }
+ })
+ player.addEventListener('pointercancel',()=>{x=null})
+ player.addEventListener('keydown',e=>{
+  if(e.key==='ArrowLeft'){e.preventDefault();go(index-1)}
+  if(e.key==='ArrowRight'){e.preventDefault();go(index+1)}
+ })
+ document.addEventListener('visibilitychange',()=>{if(player.open)document.hidden?halt():animate()})
+ player.addEventListener('close',()=>{halt();ready=false;x=null;scene.onload=null;scene.onerror=null;scene.removeAttribute('src');preload=null})
+ if(location.hash==='#storie')start.click()
+})()
