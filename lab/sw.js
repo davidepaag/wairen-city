@@ -42,8 +42,8 @@ async function deliver(req,download=false){
  if(parts.length===1){
   let buf=await readPart(key,parts[0])
   if(gz)buf=await new Response(new Response(buf).body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()
-  if(!download&&!range&&/^(collegamenti|lezioni|percorso|server|workshop)\/index\.html$/.test(file)){
-   const page=new TextDecoder().decode(buf).replace(/<\/head>/i,'<script defer src="../../salva.js"></script></head>')
+  if(!download&&!range&&/^(?:(?:collegamenti|lezioni|percorso|server|workshop)\/)?index\.html$/.test(file)){
+   const page=new TextDecoder().decode(buf).replace(/<\/head>/i,'<script defer src="'+(file==='index.html'?'../':'../../')+'salva.js"></script></head>')
    headers.delete('Content-Length')
    return new Response(page,info)
   }
@@ -78,3 +78,5 @@ self.addEventListener('message',e=>{
   }catch{port.postMessage(null)}
  })())
 })
+
+
