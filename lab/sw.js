@@ -1,3 +1,4 @@
+// Lab 04.1 - studio IA, indice aggiornato per le sessioni aperte
 'use strict'
 importScripts('./porta.js')
 self.addEventListener('install',e=>e.waitUntil(self.skipWaiting()))
@@ -78,5 +79,3 @@ self.addEventListener('message',e=>{
   }catch{port.postMessage(null)}
  })())
 })
-
-
