@@ -301,6 +301,52 @@ dialog::backdrop{background:#050507cf;backdrop-filter:blur(9px)}
  .included a:after{display:block;flex:none;margin-right:2px;width:5px;height:5px}
  footer>a{display:block;width:fit-content}
 }
+.cover7{container-type:inline-size}
+.coverText10{position:absolute;left:5.8%;top:50%;transform:translateY(-50%) rotate(-4deg);font:700 10cqw/1.03 Pop,Arial,sans-serif;letter-spacing:-.065em;text-shadow:0 2px 14px #0008;pointer-events:none}
+.coverText10 i{display:table;margin-top:1.6cqw;padding:1cqw 1.7cqw .65cqw 1.1cqw;background:var(--ink);font-style:normal;letter-spacing:-.065em;color:#0b0b0d;text-shadow:none}
+[data-demo=team] .coverText10,[data-demo=auto] .coverText10{font-size:8.55cqw}
+.project7[data-panel=costs8] .coverText10{font-size:11cqw}
+.cover7 .tag7{font-weight:600}
+@supports not (font-size:1cqw){.coverText10{display:none}}
+.web10 [data-landing]{background:linear-gradient(85deg,#08110edd,#08110e44),url(media/studio-demo.webp) center right/cover;border-radius:7px;padding:17px}
+.web10 small{color:#fff;font-size:11px}
+.web10 b,.web10 [data-task]{display:block}
+.web10 b{font:700 clamp(18px,3vw,25px)/1.2 Pop;letter-spacing:-.04em;margin:10px 0 14px}
+.web10 .tone7{margin:23px 0 12px}
+.web10 button{font-weight:600}
+.web10 blockquote{border-left:2px solid #6bd7ce;padding:0 0 0 14px;margin:18px 0;color:#ddd}
+.web10 [data-again]{margin-top:9px}
+#risparmio .rsp-result{scroll-margin-top:78px}
+#rsp-review{display:none}
+.bill10 input:checked+span{text-decoration:none;color:#8beacc}
+.bill10 label{justify-content:flex-start}
+.bill10 em{flex-shrink:0}
+.bill10 label input{flex:none}
+.bill10>b{color:#98efce;font-size:22px}
+.result7 b{margin-bottom:7px;line-height:1.32}
+#rsp-payback:not(:empty){margin-top:10px;font-size:14px;color:#a9efce}
+#costs8 .costEnd10{border-top:1px solid #fff2;padding-top:16px;margin-top:18px;display:flex;gap:17px;align-items:center}
+.costEnd10 p{color:#ddd;font-size:15px}
+.costEnd10 .primary{flex:none;font-size:14px;max-width:100%;white-space:normal;min-height:44px}
+@media(max-width:850px){
+ #costs8 .costEnd10{display:grid}
+ #costs8 .rsp-result{grid-row:1}
+ #rsp-review{display:block;text-align:center;color:#fff;background:#303035;font-weight:600;font-size:15px;padding:12px 8px;min-height:44px;width:100%;margin:18px auto 0;border-radius:8px}
+ #costs8 .rsp-grid{grid-template-columns:1fr;gap:18px}
+ #costs8 .rsp-result{padding:15px}
+ #costs8 #rsp-title{font-size:21px}
+ #costs8 #rsp-mode{margin-bottom:9px}
+ #costs8 #rsp-year{font-size:clamp(23px,7vw,38px);overflow-wrap:anywhere}
+ #costs8 .rsp-compare{margin:14px 0 0}
+ #costs8 .rsp-foot{font-size:13px}
+ .web10 [data-landing]{padding:10px}
+}
+@media(max-width:380px){
+ .bill10 label{font-size:13px;gap:7px}
+ .bill10 input{width:18px;height:18px}
+ .web10 .tone7{flex-direction:column;align-items:stretch}
+ .costEnd10 .primary{padding-inline:9px;font-size:13px}
+}
 
 #risparmio{margin-block:clamp(35px,6vw,90px);font-variant-numeric:tabular-nums}
 #risparmio small{color:#ff596a}

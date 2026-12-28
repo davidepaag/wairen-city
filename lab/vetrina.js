@@ -121,20 +121,64 @@ function show(id){
   }
  }else if(id==='software'){
   for(const c of list('input'))c.onchange=()=>{
-   const n=list('input:not(:checked)').reduce((a,b)=>a+Number(b.value),0)
-   say(q('[data-state]').textContent=n?n+' secondi da girare':'Tutte le scene sono pronte.')
+   const n=list('input:checked').reduce((a,b)=>a+Number(b.value),0)
+   say(q('[data-state]').textContent='Totale '+n+' €')
+  }
+ }else if(id==='sito'){
+  let chosen=0
+  const services=['Foto del menu','Video del locale']
+  const choose=i=>{
+   chosen=i
+   list('[data-service]').forEach((el,j)=>el.setAttribute('aria-pressed',String(i===j)))
+  }
+  list('[data-service]').forEach((b,i)=>b.onclick=()=>choose(i))
+  q('[data-inquire]').onclick=()=>{
+   q('[data-landing]').hidden=true
+   q('[data-reply]').hidden=false
+   q('[data-service-name]').textContent=services[chosen]
+   q('[data-task]').textContent='Domani, ore 10 · Richiama il ristorante'
+   q('[data-draft]').textContent=chosen?'«Buongiorno, per il video preferite mostrare la cucina o la sala? Vi chiamo domani alle 10.»':'«Buongiorno, quanti piatti volete fotografare per il menu? Vi chiamo domani alle 10.»'
+   q('[data-approve]').hidden=false
+   say('Scheda creata. Controlla la risposta prima di approvarla.')
+   q('[data-approve]').focus({preventScroll:true})
+  }
+  q('[data-approve]').onclick=()=>{
+   q('[data-approve]').hidden=true
+   say('Bozza approvata. Il promemoria resta attivo. Nessun messaggio inviato.')
+   q('[data-again]').focus({preventScroll:true})
+  }
+  q('[data-again]').onclick=()=>{
+   q('[data-landing]').hidden=false
+   q('[data-reply]').hidden=true
+   say('')
+   list('[data-service]')[chosen].focus({preventScroll:true})
   }
  }else if(id==='team'){
   const tone=n=>{
    list('[data-tone]').forEach((e,i)=>e.setAttribute('aria-pressed',String(n===i)))
-   const title=n?'Oltre la baia':'L’ultima luce'
-   q('[data-title]').textContent=title
-   q('[data-story]').textContent=n?'Una barca, tre amici e una città ancora da scoprire.':'Da vent’anni il faro è spento. Stanotte ha mandato un segnale.'
-   q('[data-page]').textContent=title+'  /  '+(n?'Inizia il viaggio →':'Scopri il segnale →')
-   say(n?'Avventura':'Mistero')
+   q('[data-story]').textContent=n?'Studio A · 160 € + 50 € per la Storia. Studio B · 180 € con Storia inclusa.':'Studio A · 160 €. Studio B · 180 €. Entrambi consegnano la locandina pronta per la stampa.'
+   q('[data-title]').textContent=n?'Con la Storia conviene B. Spendi 180 € invece di 210 €.':'Per la sola locandina conviene A. Risparmi 20 €.'
+   q('[data-page]').textContent=n?'La versione verticale comprende una correzione?':'Entro quale data ricevo il file per la stampa?'
+   say(n?'Locandina e Storia':'Solo locandina')
   }
   for(const el of list('[data-tone]'))el.onclick=()=>tone(Number(el.dataset.tone))
   tone(0)
+ }else if(id==='social'){
+  const variants=[
+   ['Reel · apertura','«Il piatto più richiesto sta per sparire dal menu.»','Apri sul piatto finito. Mostra l’ultimo servizio e svela il piatto che lo sostituirà.'],
+   ['10 Storie · sondaggio','«Quale dei due terresti in carta?»','Mostra i due piatti in tre Storie ciascuno. Dedicane due al voto e due al risultato.'],
+   ['Carosello · 9 pagine','«Cosa cambia nel menu di primavera?»','Una copertina, tre coppie di foto prima e dopo, una pagina con la data e una per prenotare.']
+  ]
+  const format=n=>{
+   list('[data-format]').forEach((e,i)=>e.setAttribute('aria-pressed',String(n===i)))
+   const [name,title,idea]=variants[n]
+   q('[data-format-name]').textContent=name
+   q('[data-idea]').textContent=title
+   q('[data-recipe]').textContent=idea
+   say(name)
+  }
+  list('[data-format]').forEach((el,i)=>el.onclick=()=>format(i))
+  format(0)
  }
  box.showModal()
  box.scrollTop=0
@@ -217,6 +261,9 @@ window.dispatchEvent(new Event('resize'))
     el('year').textContent = ready ? euros(Math.abs(difference)) : '—'
     el('month').textContent = !ready ? (invalid ? 'Controlla gli importi evidenziati.' : incomplete ? 'Indica la spesa di ogni voce selezionata.' : 'Seleziona una voce o prova l’esempio.') :
       (difference ? euros(Math.abs(difference)/12)+(difference>0 ? ' in meno' : ' in più')+' al mese in media, avvio incluso.' : 'I due costi si equivalgono su 12 mesi.')
+    const delta=current-keep
+    const months=delta>0?Math.ceil(once/delta):0
+    el('payback').textContent=!ready||!once?'':delta<=0?'Con questi costi non recuperi la spesa iniziale.':months===1?'Recuperi la spesa iniziale entro un mese.':'Recuperi la spesa iniziale in '+months+' mesi, a costi costanti.'
     el('before').textContent = ready ? euros(before) : '—'
     el('after').textContent = ready ? euros(after) : '—'
     const max = Math.max(1,before,after)
@@ -234,7 +281,13 @@ window.dispatchEvent(new Event('resize'))
   el('example').addEventListener('click',()=>{load(sample); el('reset').focus({preventScroll:true})})
   el('reset').addEventListener('click',()=>{load({}); el('example').focus({preventScroll:true})})
   section.addEventListener('input',()=>{edited=true; calculate()})
-  load({})
+  el('review').addEventListener('click',()=>{
+    const invalid=section.querySelector('input[aria-invalid=true]')
+    const dest=invalid || section.querySelector('.rsp-result')
+    dest.focus({preventScroll:true})
+    dest.scrollIntoView({block:invalid?'center':'start',behavior:'instant'})
+  })
+  load(sample)
   section.hidden = false
 })()
 
