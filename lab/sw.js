@@ -1,4 +1,4 @@
-// Lab 04.2 - IA da zero, indice aggiornato per le sessioni aperte
+// Lab 04.3 - indice per argomento, indice aggiornato per le sessioni aperte
 'use strict'
 importScripts('./porta.js')
 self.addEventListener('install',e=>e.waitUntil(self.skipWaiting()))
